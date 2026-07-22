@@ -1,13 +1,15 @@
 import Todo from "./components/Todo/Todo.tsx";
-import {StrictMode} from "react";
+import {Route, Routes} from "react-router-dom";
 
 function App() {
-
-  return (
-    <StrictMode>
-      <Todo/>
-    </StrictMode>
-  )
+    return (
+        <Routes>
+            <Route path='/' element={<Todo />}/>
+            <Route path='/today' element={<h1>Today</h1>}/>
+            <Route path='/on-the-week' element={<h1>On The Week</h1>}/>
+            <Route path='/late' element={<h1>Late</h1>}/>
+        </Routes>
+    )
 }
 
 export default App
