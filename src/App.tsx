@@ -1,10 +1,12 @@
+import Todo from "./components/Todo/Todo.tsx";
+import {StrictMode} from "react";
+
 function App() {
 
   return (
-    <>
-      <h1>ToDo List</h1>
-      <p>Hello from React and TypeScript</p>
-    </>
+    <StrictMode>
+      <Todo/>
+    </StrictMode>
   )
 }
 
