@@ -1,8 +1,10 @@
 import './todo.scss'
+import Navigation from "../Navigation/Navigation.tsx";
 
 function Todo() {
     return (
         <div className='todo'>
+            <Navigation/>
             <h1>Inbox</h1>
             <form className="todo__new-task-form">
                 <label htmlFor="todo__new-task-input" className="todo__new-task-label">New Task</label>

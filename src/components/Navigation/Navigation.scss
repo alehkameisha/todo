@@ -1,0 +1,28 @@
+.navigation {
+    max-width: 780px;
+    margin-inline: auto;
+    background-color: bisque;
+
+    &__list {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        padding: 20px;
+    }
+
+    &__list-item {
+        list-style-type: none;
+        margin-right: 20px;
+    }
+
+    &__link {
+        text-decoration: none;
+        color: black;
+
+        &.active {
+            text-decoration: underline;
+        }
+    }
+
+
+}
