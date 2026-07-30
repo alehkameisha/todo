@@ -1,15 +1,29 @@
 import './todo.scss'
 import Navigation from "../Navigation/Navigation.tsx";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import TodoList from "../TodoList/TodoList.tsx";
 
 function Todo() {
-    const [tasks, setTasks] = useState([
-        {id: '1', description: 'Добавить стейт для задач', isDone: false},
-        {id: '2', description: 'Вынести todo__list в отдельный компонент', isDone: false},
-    ]);
+    const TASKS_KEY = "tasks";
 
-    const [taskDescription, setTaskDescription] = useState('');
+    const [tasks, setTasks] = useState(() => {
+        const savedTasks = window.localStorage.getItem(TASKS_KEY);
+
+        if (savedTasks) {
+            return JSON.parse(savedTasks);
+        }
+
+        return [
+            {id: '1', description: 'Добавить стейт для задач', isDone: false},
+            {id: '2', description: 'Вынести todo__list в отдельный компонент', isDone: false},
+        ]
+    });
+
+    const [taskDescription, setTaskDescription] = useState();
+
+    useEffect(() => {
+        localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+    }, [tasks])
 
     const addNewTask = () => {
         const newTask = {
