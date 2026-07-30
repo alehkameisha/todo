@@ -1,6 +1,7 @@
 import './todo.scss'
 import Navigation from "../Navigation/Navigation.tsx";
 import {useState} from "react";
+import TodoList from "../TodoList/TodoList.tsx";
 
 function Todo() {
     const [tasks, setTasks] = useState([
@@ -10,9 +11,7 @@ function Todo() {
 
     const [taskDescription, setTaskDescription] = useState('');
 
-    const addNewTask = (event) => {
-        event.preventDefault();
-
+    const addNewTask = () => {
         const newTask = {
             id: crypto?.randomUUID() ?? Date.now().toString,
             description: taskDescription,
@@ -31,13 +30,7 @@ function Todo() {
                 <input id="todo__new-task-input" type="text" onChange={({target}) => setTaskDescription(target.value)}/>
                 <button className="todo__new-task-button" type={"button"} onClick={addNewTask}>Add task</button>
             </form>
-            <ul className="todo__list">
-                {tasks.map(({id, description}) => {
-                    return (
-                        <li key={id} className="todo__list-item">{description}</li>
-                    )
-                })}
-            </ul>
+            <TodoList tasks={tasks}/>
         </div>
     )
 }
