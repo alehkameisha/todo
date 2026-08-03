@@ -1,9 +1,15 @@
 import './todo.scss'
 import {useEffect, useState} from "react";
 import TodoList from "../TodoList/TodoList.tsx";
-import {TaskTimeStatus} from "../TodoList/types.ts";
+import { TaskTimeStatus } from "../TodoList/Task.ts";
 
-function Todo( {taskTimeStatus, category} ) {
+
+export interface TodoProps {
+    taskTimeStatus: TaskTimeStatus,
+    category: string,
+}
+
+function Todo( {taskTimeStatus}: TodoProps ) {
     const TASKS_KEY = "tasks";
 
     const [tasks, setTasks] = useState(() => {
@@ -20,7 +26,7 @@ function Todo( {taskTimeStatus, category} ) {
         ]
     });
 
-    const [taskDescription, setTaskDescription] = useState();
+    const [taskDescription, setTaskDescription] = useState<string>();
 
     useEffect(() => {
         localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
@@ -38,7 +44,7 @@ function Todo( {taskTimeStatus, category} ) {
 
     return (
         <div className='todo'>
-            <h1>{category}</h1>
+            <h1>{taskTimeStatus.toString()}</h1>
             <form className="todo__new-task-form">
                 <label htmlFor="todo__new-task-input" className="todo__new-task-label">New Task</label>
                 <input id="todo__new-task-input" type="text" onChange={({target}) => setTaskDescription(target.value)}/>

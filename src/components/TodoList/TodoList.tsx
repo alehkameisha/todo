@@ -1,10 +1,17 @@
-import type {TodoListProps} from "./types.ts";
+
+import {type Task, TaskTimeStatus} from "./Task.ts";
+
+export interface TodoListProps {
+    tasks: Task[];
+    taskTimeStatus: TaskTimeStatus;
+}
 
 function TodoList({ tasks, taskTimeStatus }: TodoListProps) {
-    console.log(taskTimeStatus)
-    console.log(tasks)
-    const filteredTasks = tasks.filter(({timeStatus}) => timeStatus === taskTimeStatus);
-    console.log(filteredTasks);
+    let filteredTasks = [...tasks];
+
+    if (TaskTimeStatus.All !== taskTimeStatus) {
+        filteredTasks = tasks.filter(({timeStatus}) => timeStatus === taskTimeStatus);
+    }
 
     return (
         <ul className="todo__list">
