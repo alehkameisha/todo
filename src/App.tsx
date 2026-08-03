@@ -1,19 +1,17 @@
 import Todo from "./components/Todo/Todo.tsx";
 import {Navigate, Route, Routes} from "react-router-dom";
-import Navigation from "./components/Navigation/Navigation.tsx";
+import MainPage from "./components/MainPage/MainPage.tsx";
+import {TaskTimeStatus} from "./components/TodoList/types.ts";
 
 function App() {
     return (
         <Routes>
-            <Route path='/' element={<Todo />}/>
-            <Route path='/today' element={
-                <>
-                    <Navigation/>
-                    <h1>Today</h1>
-                </>
-            }/>
-            <Route path='/on-the-week' element={<h1>On The Week</h1>}/>
-            <Route path='/late' element={<h1>Late</h1>}/>
+            <Route path='/' element={<MainPage/>}>
+                <Route path='/today' element={<Todo taskTimeStatus={TaskTimeStatus.Today} category={"Today"}/>}/>
+                <Route path='/on-the-week'
+                       element={<Todo taskTimeStatus={TaskTimeStatus.OnTheWeek} category={'On the Week'}/>}/>
+                <Route path='/later' element={<Todo taskTimeStatus={TaskTimeStatus.Later} category={"Later"}/>}/>
+            </Route>
             <Route path={'*'} element={<Navigate to={'/'}/>}/>
         </Routes>
     )

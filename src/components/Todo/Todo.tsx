@@ -1,21 +1,22 @@
 import './todo.scss'
-import Navigation from "../Navigation/Navigation.tsx";
 import {useEffect, useState} from "react";
 import TodoList from "../TodoList/TodoList.tsx";
+import {TaskTimeStatus} from "../TodoList/types.ts";
 
-function Todo() {
+function Todo( {taskTimeStatus, category} ) {
     const TASKS_KEY = "tasks";
 
     const [tasks, setTasks] = useState(() => {
-        const savedTasks = window.localStorage.getItem(TASKS_KEY);
+        const savedTasks = localStorage.getItem(TASKS_KEY);
 
         if (savedTasks) {
             return JSON.parse(savedTasks);
         }
 
         return [
-            {id: '1', description: 'Добавить стейт для задач', isDone: false},
-            {id: '2', description: 'Вынести todo__list в отдельный компонент', isDone: false},
+            {id: '1', description: 'Добавить стейт для задач', isDone: false, timeStatus: TaskTimeStatus.Today},
+            {id: '2', description: 'Вынести todo__list в отдельный компонент', isDone: false, timeStatus: TaskTimeStatus.OnTheWeek},
+            {id: '3', description: 'Добавить статусы по времени', isDone: false, timeStatus: TaskTimeStatus.Later},
         ]
     });
 
@@ -37,14 +38,13 @@ function Todo() {
 
     return (
         <div className='todo'>
-            <Navigation/>
-            <h1>Inbox</h1>
+            <h1>{category}</h1>
             <form className="todo__new-task-form">
                 <label htmlFor="todo__new-task-input" className="todo__new-task-label">New Task</label>
                 <input id="todo__new-task-input" type="text" onChange={({target}) => setTaskDescription(target.value)}/>
                 <button className="todo__new-task-button" type={"button"} onClick={addNewTask}>Add task</button>
             </form>
-            <TodoList tasks={tasks}/>
+            <TodoList tasks={tasks} taskTimeStatus={taskTimeStatus}/>
         </div>
     )
 }
