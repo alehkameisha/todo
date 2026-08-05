@@ -1,3 +1,5 @@
+import './TodoItem.scss';
+
 export interface TodoItemProps {
     id: string,
     description: string,
@@ -9,7 +11,7 @@ function TodoItem({id, description}: TodoItemProps) {
     }
 
     return (
-        <li key={id} className="todo__list-item">
+        <li key={id} className="todo-item">
             <input id={id} type="checkbox" className="todo-item__checkbox"/>
             <label htmlFor={id} className="todo-item__description">{description}</label>
             <button
