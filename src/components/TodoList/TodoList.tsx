@@ -3,14 +3,14 @@ import {type Task, TaskTimeStatus} from "./Task.ts";
 
 export interface TodoListProps {
     tasks: Task[];
-    taskTimeStatus: TaskTimeStatus;
+    categoryFilter: TaskTimeStatus;
 }
 
-function TodoList({ tasks, taskTimeStatus }: TodoListProps) {
+function TodoList({ tasks, categoryFilter }: TodoListProps) {
     let filteredTasks = [...tasks];
 
-    if (TaskTimeStatus.All !== taskTimeStatus) {
-        filteredTasks = tasks.filter(({timeStatus}) => timeStatus === taskTimeStatus);
+    if (TaskTimeStatus.All !== categoryFilter) {
+        filteredTasks = tasks.filter(({taskTimeStatus}) => taskTimeStatus === categoryFilter);
     }
 
     return (

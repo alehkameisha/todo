@@ -2,14 +2,14 @@ import './todo.scss'
 import {useEffect, useState} from "react";
 import TodoList from "../TodoList/TodoList.tsx";
 import { TaskTimeStatus } from "../TodoList/Task.ts";
+import AddTaskForm from "../AddTaskForm/AddTaskForm.tsx";
 
 
 export interface TodoProps {
-    taskTimeStatus: TaskTimeStatus,
-    category: string,
+    listCategory: TaskTimeStatus
 }
 
-function Todo( {taskTimeStatus}: TodoProps ) {
+function Todo( {listCategory}: TodoProps ) {
     const TASKS_KEY = "tasks";
 
     const [tasks, setTasks] = useState(() => {
@@ -20,9 +20,9 @@ function Todo( {taskTimeStatus}: TodoProps ) {
         }
 
         return [
-            {id: '1', description: 'Добавить стейт для задач', isDone: false, timeStatus: TaskTimeStatus.Today},
-            {id: '2', description: 'Вынести todo__list в отдельный компонент', isDone: false, timeStatus: TaskTimeStatus.OnTheWeek},
-            {id: '3', description: 'Добавить статусы по времени', isDone: false, timeStatus: TaskTimeStatus.Later},
+            {id: '1', description: 'Добавить стейт для задач', isDone: false, taskTimeStatus: TaskTimeStatus.Today},
+            {id: '2', description: 'Вынести todo__list в отдельный компонент', isDone: false, taskTimeStatus: TaskTimeStatus.OnTheWeek},
+            {id: '3', description: 'Добавить статусы по времени', isDone: false, taskTimeStatus: TaskTimeStatus.Later},
         ]
     });
 
@@ -36,7 +36,8 @@ function Todo( {taskTimeStatus}: TodoProps ) {
         const newTask = {
             id: crypto?.randomUUID() ?? Date.now().toString,
             description: taskDescription,
-            isDone: false
+            isDone: false,
+            taskTimeStatus: listCategory
         }
 
         setTasks([...tasks, newTask]);
@@ -44,13 +45,9 @@ function Todo( {taskTimeStatus}: TodoProps ) {
 
     return (
         <div className='todo'>
-            <h1>{taskTimeStatus.toString()}</h1>
-            <form className="todo__new-task-form">
-                <label htmlFor="todo__new-task-input" className="todo__new-task-label">New Task</label>
-                <input id="todo__new-task-input" type="text" onChange={({target}) => setTaskDescription(target.value)}/>
-                <button className="todo__new-task-button" type={"button"} onClick={addNewTask}>Add task</button>
-            </form>
-            <TodoList tasks={tasks} taskTimeStatus={taskTimeStatus}/>
+            <h1>{listCategory.toString()}</h1>
+            <AddTaskForm addNewTask={addNewTask} setTaskDescription={setTaskDescription}/>
+            <TodoList tasks={tasks} categoryFilter={listCategory}/>
         </div>
     )
 }

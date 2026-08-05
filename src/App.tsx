@@ -8,11 +8,11 @@ function App() {
     return (
         <Routes>
             <Route path='/' element={<MainPage/>}>
-                <Route index element={<Todo taskTimeStatus={TaskTimeStatus.All} category={"Inbox"}/>}/>
-                <Route path='/today' element={<Todo taskTimeStatus={TaskTimeStatus.Today} category={"Today"}/>}/>
+                <Route index element={<Todo listCategory={TaskTimeStatus.All} category={"Inbox"}/>}/>
+                <Route path='/today' element={<Todo listCategory={TaskTimeStatus.Today} category={"Today"}/>}/>
                 <Route path='/on-the-week'
-                       element={<Todo taskTimeStatus={TaskTimeStatus.OnTheWeek} category={"On the Week"}/>}/>
-                <Route path='/later' element={<Todo taskTimeStatus={TaskTimeStatus.Later} category={"Later"}/>}/>
+                       element={<Todo listCategory={TaskTimeStatus.OnTheWeek} category={"On the Week"}/>}/>
+                <Route path='/later' element={<Todo listCategory={TaskTimeStatus.Later} category={"Later"}/>}/>
             </Route>
             <Route path={'*'} element={<Navigate to={'/'}/>}/>
         </Routes>

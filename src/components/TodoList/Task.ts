@@ -11,5 +11,5 @@ export interface Task {
     id: string,
     description: string,
     status: boolean,
-    timeStatus: TaskTimeStatus
+    taskTimeStatus: TaskTimeStatus
 }
