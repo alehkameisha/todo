@@ -1,5 +1,6 @@
 
 import {type Task, TaskTimeStatus} from "./Task.ts";
+import TodoItem from "../TodoItem/TodoItem.tsx";
 
 export interface TodoListProps {
     tasks: Task[];
@@ -17,7 +18,8 @@ function TodoList({ tasks, categoryFilter }: TodoListProps) {
         <ul className="todo__list">
             {filteredTasks.map(({id, description}) => {
                 return (
-                    <li key={id} className="todo__list-item">{description}</li>
+                    <TodoItem id={id} description={description}/>
+
                 )
             })}
         </ul>

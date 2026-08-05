@@ -9,6 +9,13 @@ export interface TodoProps {
     listCategory: TaskTimeStatus
 }
 
+export const TASK_TITLE_MAP: Record<TaskTimeStatus, string> = {
+    [TaskTimeStatus.Today]: 'Задачи на сегодня',
+    [TaskTimeStatus.OnTheWeek]: 'Задачи на эту неделю',
+    [TaskTimeStatus.Later]: 'Планы на будущее',
+    [TaskTimeStatus.All]: 'Все текущие задачи',
+};
+
 function Todo( {listCategory}: TodoProps ) {
     const TASKS_KEY = "tasks";
 
@@ -45,7 +52,7 @@ function Todo( {listCategory}: TodoProps ) {
 
     return (
         <div className='todo'>
-            <h1>{listCategory.toString()}</h1>
+            <h1 className={'todo__title'}>{TASK_TITLE_MAP[listCategory]}</h1>
             <AddTaskForm addNewTask={addNewTask} setTaskDescription={setTaskDescription}/>
             <TodoList tasks={tasks} categoryFilter={listCategory}/>
         </div>
