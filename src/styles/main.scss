@@ -1,2 +1,7 @@
+@use 'fonts';
 @use 'variables';
 @use 'normalize';
+
+body {
+    font-family: Inter, Arial, sans-serif;
+}
