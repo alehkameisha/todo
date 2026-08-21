@@ -9,15 +9,15 @@ export interface TodoProps {
     listCategory: TaskTimeStatus
 }
 
-export const TASK_TITLE_MAP: Record<TaskTimeStatus, string> = {
-    [TaskTimeStatus.Today]: 'Задачи на сегодня',
-    [TaskTimeStatus.OnTheWeek]: 'Задачи на эту неделю',
-    [TaskTimeStatus.Later]: 'Планы на будущее',
-    [TaskTimeStatus.All]: 'Все текущие задачи',
-};
-
 function Todo( {listCategory}: TodoProps ) {
     const TASKS_KEY = "tasks";
+
+    const TASK_TITLE_MAP: Record<TaskTimeStatus, string> = {
+        [TaskTimeStatus.Today]: 'Задачи на сегодня',
+        [TaskTimeStatus.OnTheWeek]: 'Задачи на эту неделю',
+        [TaskTimeStatus.Later]: 'Планы на будущее',
+        [TaskTimeStatus.All]: 'Все текущие задачи',
+    };
 
     const [tasks, setTasks] = useState(() => {
         const savedTasks = localStorage.getItem(TASKS_KEY);

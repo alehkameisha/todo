@@ -1,14 +1,13 @@
-export interface AddTaskFormProps {
+import "./AddTaskForm.scss";
+import Button from "../Button/Button.tsx";
 
-}
-
-function AddTaskForm({setTaskDescription, addNewTask}) {
+function AddTaskForm({ setTaskDescription, addNewTask }) {
     return (
-        <form className="todo__new-task-form">
-            <label htmlFor="todo__new-task-input" className="todo__new-task-label">New Task</label>
-            <input id="todo__new-task-input" type="text" onChange={({target}) => setTaskDescription(target.value)}/>
-            <button className="todo__new-task-button" type={"button"} onClick={addNewTask}>Add task</button>
-        </form>
+        <div className="add-task-form">
+            <label htmlFor="add-task-form__input" className="add-task-form__label">New Task</label>
+            <input className={"add-task-form__input"} id="add-task-form__input" type="text" onChange={({target}) => setTaskDescription(target.value)}/>
+            <Button text={"Add task"} callback={addNewTask}/>
+        </div>
     )
 }
 
