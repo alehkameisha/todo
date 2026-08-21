@@ -8,7 +8,7 @@ export interface TodoListProps {
 }
 
 function TodoList({ tasks, categoryFilter }: TodoListProps) {
-    let filteredTasks = [...tasks];
+    let filteredTasks: Task[] = [...tasks];
 
     if (TaskTimeStatus.All !== categoryFilter) {
         filteredTasks = tasks.filter(({taskTimeStatus}) => taskTimeStatus === categoryFilter);
@@ -16,11 +16,8 @@ function TodoList({ tasks, categoryFilter }: TodoListProps) {
 
     return (
         <ul className="todo__list">
-            {filteredTasks.map(({id, description}) => {
-                return (
-                    <TodoItem id={id} description={description}/>
-
-                )
+            {filteredTasks.map(({id, description}: Task) => {
+                return (<TodoItem key={id} id={id} description={description}/>)
             })}
         </ul>
     )

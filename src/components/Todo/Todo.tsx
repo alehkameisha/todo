@@ -1,8 +1,8 @@
-import './todo.scss'
 import {useEffect, useState} from "react";
 import TodoList from "../TodoList/TodoList.tsx";
 import { TaskTimeStatus } from "../TodoList/Task.ts";
 import AddTaskForm from "../AddTaskForm/AddTaskForm.tsx";
+import './todo.scss';
 
 
 export interface TodoProps {
@@ -52,9 +52,11 @@ function Todo( {listCategory}: TodoProps ) {
 
     return (
         <div className='todo'>
-            <h1 className={'todo__title'}>{TASK_TITLE_MAP[listCategory]}</h1>
-            <AddTaskForm addNewTask={addNewTask} setTaskDescription={setTaskDescription}/>
-            <TodoList tasks={tasks} categoryFilter={listCategory}/>
+            <div className="todo__container">
+                <h1 className={'todo__title'}>{TASK_TITLE_MAP[listCategory]}</h1>
+                <AddTaskForm addNewTask={addNewTask} setTaskDescription={setTaskDescription}/>
+                <TodoList tasks={tasks} categoryFilter={listCategory}/>
+            </div>
         </div>
     )
 }

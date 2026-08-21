@@ -1,0 +1,13 @@
+body {
+    font-family: Inter, Arial, sans-serif;
+}
+
+input,
+label,
+button {
+    transition-duration: 2s;
+}
+
+:focus-visible {
+    outline: 2px dashed $color-black;
+}
